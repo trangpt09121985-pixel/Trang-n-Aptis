@@ -28,6 +28,8 @@ route("home", (view) => {
     <div class="card"><h3>🕘 Hoạt động gần đây</h3>${Store.data.log.length ? `<ul class="activity">${Store.data.log.slice(0, 8).map(l => `<li>${SKILLS[l.skill]?.icon || "•"} <b>${h(l.title)}</b> – ${l.scale}/50 <span class="muted small">· ${new Date(l.date).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}</span></li>`).join("")}</ul>` : `<p class="muted">Chưa có bài làm nào. Bắt đầu với <a href="#/speaking/test/S01">Speaking Test 1</a> hoặc <a href="#/core/test/C01">Grammar & Vocab Test 1</a>.</p>`}</div></div>
   <div class="sec-title"><h2>🗓️ Lộ trình 60 ngày – việc cần làm hôm nay</h2><a class="small" href="#/plan">Xem toàn bộ lộ trình →</a></div>
   ${planTodayCard()}
+  <div class="sec-title"><h2>🧠 Học thuộc từ & câu</h2><a class="small" href="#/memo">Xem lộ trình học thuộc →</a></div>
+  ${memoHomeCard()}
   <div class="sec-title"><h2>🚀 Truy cập nhanh</h2></div>
   <div class="grid g4">
     <a class="card skill-card t-speaking" href="#/speaking/bank"><div class="head"><span class="em">🏛️</span><b>Đề thật Speaking</b></div><span class="small muted">${SPEAKING_BANK.P2.length + SPEAKING_BANK.P3.length} tranh + ${SPEAKING_BANK.P4.length} đề Part 4, luyện & chấm AI.</span></a>

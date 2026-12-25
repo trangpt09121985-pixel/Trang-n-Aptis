@@ -7,7 +7,8 @@ const PLAN_KIND = {
   gv: { icon: "🧩", color: "var(--core)", name: "Grammar & Vocab" },
   dr: { icon: "🗣️", color: "var(--speaking)", name: "Phản xạ" },
   lib: { icon: "📚", color: "var(--ink-3)", name: "Tài liệu" },
-  gen: { icon: "💡", color: "var(--ink-3)", name: "Chung" }
+  gen: { icon: "💡", color: "var(--ink-3)", name: "Chung" },
+  mm: { icon: "🧠", color: "var(--writing)", name: "Học thuộc" }
 };
 const Plan60 = {
   get done() { return (Store.data.plan60 ||= {}); },
