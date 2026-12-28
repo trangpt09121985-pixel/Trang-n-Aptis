@@ -212,7 +212,7 @@ function spBankPage(view, tab) {
     <div class="sec-title"><h3>📁 ${B.P4.length} đề Part 4: 45 đề từ “SPEAKING PART 2,3,4 – REAL TESTS” và ${B.P4.length - 45} đề có ảnh, bài mẫu (đợt 10)</h3></div><div class="tiles t-speaking">${B.P4.map(t => `<a class="tile" href="#/speaking/bank/${t.id}"><div class="thumb" style="height:70px;font-size:30px;${t.img ? `background-image:url('${t.img[0]}')` : ""}">${t.img ? "" : P4_ICON[(t.n - 1) % P4_ICON.length]}</div><div class="tb"><b>Đề ${t.n}: ${h(t.title)}</b><small>${h(t.qs[0]?.q || "")}</small>${t.story ? `<br><span class="pill good">Dùng ${h(STORY_NAME[t.story].split(" – ")[0])}</span>` : ""}${t.qs.some(q => q.a) ? ` <span class="pill">Có bài mẫu</span>` : ""}</div></a>`).join("")}</div>`;
   } else {
     const list = B[tab];
-    body.innerHTML = `<div class="tiles t-speaking">${list.map(t => `<a class="tile" href="#/speaking/bank/${t.id}"><div class="thumb" style="${t.img.length ? `background-image:url('${t.img[0]}')` : ""}">${t.img.length ? "" : "🖼️"}</div><div class="tb"><b>${h(/^(MH|HL)/.test(t.id) ? t.title : (tab === "P2" ? "Tranh " : "Cặp tranh ") + t.n + ": " + t.title)}</b><small>${t.qs.length} câu hỏi${t.qs.some(q => q.a) ? " · có bài mẫu" : ""}</small></div></a>`).join("")}</div>`;
+    body.innerHTML = `<div class="tiles t-speaking">${list.map(t => `<a class="tile" href="#/speaking/bank/${t.id}"><div class="thumb" style="${t.img.length ? `background-image:url('${t.img[0]}')` : ""}">${t.img.length ? "" : "🖼️"}</div><div class="tb"><b>${h(/^(MH|HL|PA)/.test(t.id) ? t.title : (tab === "P2" ? "Tranh " : "Cặp tranh ") + t.n + ": " + t.title)}</b><small>${t.qs.length} câu hỏi${t.qs.some(q => q.a) ? " · có bài mẫu" : ""}</small></div></a>`).join("")}</div>`;
   }
 }
 function spBankRun(view, id) {
@@ -221,7 +221,7 @@ function spBankRun(view, id) {
   let t = B.P1.find(x => x.id === id);
   if (t) return spRunner(view, { id, title: "Part 1 – " + t.q, bank: true }, [{ part: 1, qi: 0, q: t.q, a: t.a, sec: 30 }]);
   t = B.P2.find(x => x.id === id);
-  if (t) return spRunner(view, { id, title: /^(MH|HL)/.test(t.id) ? "Part 2 – " + t.title : "Part 2 – Tranh " + t.n + ": " + t.title, bank: true }, t.qs.map((q, i) => ({ part: 2, qi: i, q: q.q, a: q.a, sup: q.sup, sec: 45, img: t.img, note: t.note, hint: i === 0 && t.note && /^⚠/.test(t.note) ? h(t.note) : undefined, title: t.title })));
+  if (t) return spRunner(view, { id, title: /^(MH|HL|PA)/.test(t.id) ? "Part 2 – " + t.title : "Part 2 – Tranh " + t.n + ": " + t.title, bank: true }, t.qs.map((q, i) => ({ part: 2, qi: i, q: q.q, a: q.a, sup: q.sup, sec: 45, img: t.img, note: t.note, hint: i === 0 && t.note && /^⚠/.test(t.note) ? h(t.note) : undefined, title: t.title })));
   t = B.P3.find(x => x.id === id);
   if (t) return spRunner(view, { id, title: "Part 3 – Cặp tranh " + t.n + ": " + t.title, bank: true }, t.qs.map((q, i) => ({ part: 3, qi: i, q: q.q, a: q.a, sup: q.sup, sec: 45, img: t.img, note: t.note, title: t.title })));
   t = B.P4FULL.find(x => x.id === id);
