@@ -943,5 +943,19 @@ window.LIBRARY=[
 "title": "Đề mẫu chính thức V1 – Listening (câu hỏi & đáp án, không có file nghe)",
 "file": "docs/bc-v1-listening.html",
 "batch": 7
+},
+{
+"id": "v10-51-chu-de-2026",
+"icon": "🗂️",
+"title": "Tổng hợp 51 chủ đề cập nhật 2026 (aptistest.edu.vn)",
+"file": "docs/v10-51-chu-de-2026.html",
+"batch": 10
+},
+{
+"id": "v10-anh-tu-vung",
+"icon": "🧠",
+"title": "Bảng từ vựng: 100 cách diễn đạt, cụm động từ, 20 idioms, 30 liên từ",
+"file": "docs/v10-anh-tu-vung.html",
+"batch": 10
 }
 ];

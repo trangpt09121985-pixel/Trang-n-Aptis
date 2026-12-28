@@ -39,7 +39,7 @@ route("memo", (view, args) => {
   const nw = MEMO_DECKS.filter(d => d.type === "word").reduce((a, d) => a + d.items.length, 0), ns = MEMO_DECKS.filter(d => d.type === "sent").reduce((a, d) => a + d.items.length, 0);
   view.innerHTML = `
   <div class="page-head"><div class="ico tinted">🧠</div><div><h1>Học thuộc từ & câu</h1>
-  <p>20 chặng đi từ dễ đến khó: ${nw} từ và cụm từ, ${ns} câu mẫu lấy từ bài học và tài liệu trong website. Mỗi chặng có 4 trò chơi ngắn, khoảng 10–15 phút. Học xong, các thẻ được đưa vào mục <b>Ôn hôm nay</b> và tự nhắc lại sau 1, 2, 4, 7, 15 ngày để nhớ lâu.</p></div></div>
+  <p>${MEMO_DECKS.length} chặng đi từ dễ đến khó: ${nw} từ và cụm từ, ${ns} câu mẫu lấy từ bài học và tài liệu trong website. Mỗi chặng có 4 trò chơi ngắn, khoảng 10–15 phút. Học xong, các thẻ được đưa vào mục <b>Ôn hôm nay</b> và tự nhắc lại sau 1, 2, 4, 7, 15 ngày để nhớ lâu.</p></div></div>
   <div class="grid g4 m-stats">
     <div class="card"><span class="muted small">🔥 Chuỗi ngày học</span><div class="big">${st}<small> ngày</small></div></div>
     <div class="card"><span class="muted small">🔤 Từ đã thuộc</span><div class="big">${c.w}<small>/${nw}</small></div><span class="small muted">${c.wl} từ đang học</span></div>
@@ -50,9 +50,9 @@ route("memo", (view, args) => {
   <div class="card m-how"><b>Cách học mỗi ngày (15–20 phút):</b>
     <ol><li><b>Ôn hôm nay</b> trước (nếu có thẻ đến hạn).</li><li>Học <b>1 chặng mới</b>: chơi lần lượt 4 trò chơi, mỗi trò xong được 1 ★.</li><li>Đủ 4 ★ là xong chặng, chuyển sang chặng tiếp theo. Một thẻ được tính là <b>đã thuộc</b> khi trả lời đúng ở lần ôn thứ 2 trở đi.</li></ol>
     <a class="btn primary" href="#/memo/deck/${next.id}">▶ Học tiếp: Chặng ${next.n} – ${h(next.title)}</a></div>
-  <div class="sec-title"><h2>🗺️ Lộ trình 20 chặng</h2><span class="small muted">🔤 = học từ · 💬 = học câu</span></div>
+  <div class="sec-title"><h2>🗺️ Lộ trình ${MEMO_DECKS.length} chặng</h2><span class="small muted">🔤 = học từ · 💬 = học câu</span></div>
   <div class="m-path">${MEMO_DECKS.map((d, i) => { const n = Memo.stars(d.id), done = n === 4, cur = d.id === next.id;
-    return `<a class="m-node ${done ? "done" : ""} ${cur ? "cur" : ""} ${i % 2 ? "r" : "l"}" href="#/memo/deck/${d.id}">
+    return `${d.ext && !MEMO_DECKS[i - 1].ext ? `<div class="m-sep">✨ Chặng ${d.n}–${MEMO_DECKS.length}: mở rộng – diễn đạt tự nhiên, câu hay từ đề có bài mẫu, liên từ, thành ngữ, cụm động từ</div>` : ""}<a class="m-node ${done ? "done" : ""} ${cur ? "cur" : ""} ${i % 2 ? "r" : "l"}" href="#/memo/deck/${d.id}">
       <span class="m-dot">${done ? "✓" : d.icon}</span><span class="m-txt"><small>Chặng ${d.n} · ${d.type === "word" ? "🔤 " + d.items.length + " từ" : "💬 " + d.items.length + " câu"}</small><b>${h(d.title)}</b>${starsHTML(n)}</span></a>`; }).join("")}</div>`;
 });
 
