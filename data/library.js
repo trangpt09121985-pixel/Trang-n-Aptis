@@ -964,5 +964,12 @@ window.LIBRARY=[
 "title": "Bảng cấu trúc câu, từ đồng nghĩa, modal verbs (đợt 12)",
 "file": "docs/v12-cau-truc-tu-vung.html",
 "batch": 12
+},
+{
+"id": "v13-tai-lieu-dot13",
+"icon": "🌟",
+"title": "Tính từ thông dụng, khung Speaking Part 1 & 4, 84 cấu trúc (mục 37–48, 75–84) – đợt 13",
+"file": "docs/v13-tai-lieu-dot13.html",
+"batch": 13
 }
 ];

@@ -26,6 +26,8 @@ route("home", (view) => {
     <div class="card"><h3>📊 Điểm tốt nhất so với ngưỡng B1 / B2</h3><p class="small muted" style="margin-top:-6px">Thang 0–50 · ngưỡng theo Aptis Scoring System (British Council). Rê chuột lên thanh để xem chi tiết.</p><div id="chart" class="chart-wrap"></div>
       <div class="legend"><span><i style="background:#2a78d6"></i>Điểm tốt nhất</span><span><i style="background:#8a8880;height:10px;width:2px"></i>Ngưỡng B1</span><span><i style="background:#1b1a18;height:10px;width:2px"></i>Ngưỡng B2</span></div></div>
     <div class="card"><h3>🕘 Hoạt động gần đây</h3>${Store.data.log.length ? `<ul class="activity">${Store.data.log.slice(0, 8).map(l => `<li>${SKILLS[l.skill]?.icon || "•"} <b>${h(l.title)}</b> – ${l.scale}/50 <span class="muted small">· ${new Date(l.date).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}</span></li>`).join("")}</ul>` : `<p class="muted">Chưa có bài làm nào. Bắt đầu với <a href="#/speaking/test/S01">Speaking Test 1</a> hoặc <a href="#/core/test/C01">Grammar & Vocab Test 1</a>.</p>`}</div></div>
+  <div class="sec-title"><h2>🪜 Học từng bước – bước tiếp theo</h2><a class="small" href="#/steps">Xem 7 bậc →</a></div>
+  ${stepsHomeCard()}
   <div class="sec-title"><h2>🗓️ Lộ trình 60 ngày – việc cần làm hôm nay</h2><a class="small" href="#/plan">Xem toàn bộ lộ trình →</a></div>
   ${planTodayCard()}
   <div class="sec-title"><h2>🧠 Học thuộc từ & câu</h2><a class="small" href="#/memo">Xem lộ trình học thuộc →</a></div>
@@ -107,7 +109,7 @@ route("library", (view, args) => {
   crumbs([["Tổng quan", "#/"], ["Tài liệu gốc", ""]]);
   const cur = LIBRARY.find(d => d.id === args[0]) || LIBRARY[0];
   view.innerHTML = `<div class="page-head t-slate"><div class="ico tinted">📚</div><div><h1>Tài liệu gốc</h1><p>${LIBRARY.length} tài liệu ôn tập chị đã cung cấp, chuyển sang định dạng web để đọc trực tiếp và tra cứu.</p></div></div>
-  <div class="grid" style="grid-template-columns:280px 1fr"><div class="card lib-list" style="padding:10px;max-height:80vh;overflow:auto">${[[1, "📁 Đợt 1"], [2, "📁 Đợt 2"], [3, "📁 Đợt 3"], [4, "📁 Đợt 4"], [5, "📁 Đợt 5"], [6, "📁 Đợt 6"], [7, "📁 Đợt 7"], [10, "📁 Đợt 10"], [12, "🆕 Đợt 12 – Cấu trúc câu, đồng nghĩa, modal verbs"]].map(([b, l]) => `<div class="nav-sep" style="margin:8px 6px">${l}</div>` + LIBRARY.filter(d => (d.batch || 1) === b).map(d => `<a href="#/library/${d.id}" class="${d.id === cur.id ? "on" : ""}">${d.icon} ${h(d.title)}</a>`).join("")).join("")}</div>
+  <div class="grid" style="grid-template-columns:280px 1fr"><div class="card lib-list" style="padding:10px;max-height:80vh;overflow:auto">${[[1, "📁 Đợt 1"], [2, "📁 Đợt 2"], [3, "📁 Đợt 3"], [4, "📁 Đợt 4"], [5, "📁 Đợt 5"], [6, "📁 Đợt 6"], [7, "📁 Đợt 7"], [10, "📁 Đợt 10"], [12, "📁 Đợt 12 – Cấu trúc câu, đồng nghĩa, modal verbs"], [13, "🆕 Đợt 13 – Tính từ, khung Part 1 & 4, cấu trúc 37–48, 75–84"]].map(([b, l]) => `<div class="nav-sep" style="margin:8px 6px">${l}</div>` + LIBRARY.filter(d => (d.batch || 1) === b).map(d => `<a href="#/library/${d.id}" class="${d.id === cur.id ? "on" : ""}">${d.icon} ${h(d.title)}</a>`).join("")).join("")}</div>
   <div><div class="row" style="margin-bottom:8px"><b>${cur.icon} ${h(cur.title)}</b><span class="spacer"></span><a class="btn sm" href="${cur.file}" target="_blank">↗ Mở tab mới</a></div><iframe class="doc" src="${cur.file}" title="${h(cur.title)}"></iframe></div></div>`;
   if (innerWidth < 760) view.querySelector(".grid").style.gridTemplateColumns = "1fr";
 });
