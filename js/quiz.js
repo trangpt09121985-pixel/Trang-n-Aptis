@@ -161,7 +161,7 @@ function readingTest(view, test) {
 route("listening", (view, args) => {
   if (args[0] === "test") return listeningTest(view, LISTENING_TESTS.concat(listeningBankTests()).find(t => t.id === args[1]));
   skillHome(view, "listening", LISTENING_TESTS, {
-    title: "Listening – Nghe hiểu", desc: "2 đề hoàn chỉnh (40 phút). Âm thanh được đọc bằng giọng máy của trình duyệt, giọng nam/nữ riêng, giới hạn 2 lượt nghe như thi thật. Sau khi trả lời, lời thoại hiện ra với câu chứa đáp án được tô vàng.",
+    title: "Listening – Nghe hiểu", desc: "3 đề hoàn chỉnh (40 phút), gồm đề luyện mới 01 của Aptis Flash có liên kết bản ghi gốc. Âm thanh được đọc bằng giọng máy của trình duyệt, giọng nam/nữ riêng, giới hạn 2 lượt nghe như thi thật. Sau khi trả lời, lời thoại hiện ra với câu chứa đáp án được tô vàng.",
     count: t => t.parts.reduce((a, p) => a + (p.items ? (p.type === "monologue" ? p.items.length * 2 : p.items.length) : p.speakers ? p.speakers.length : p.dialogs.reduce((x, d) => x + d.items.length, 0)), 0),
     structure: `<table class="tbl"><thead><tr><th>Phần</th><th>Dạng bài</th><th>Số câu</th></tr></thead><tbody>
     <tr><td>Part 1</td><td>Information recognition – nghe tin nhắn/hội thoại ngắn, chọn thông tin (số, giờ, địa điểm…)</td><td>13</td></tr>
@@ -204,6 +204,8 @@ function listeningBankTests() {
 function part4KeyCard() {
   return `<div class="sec-title"><h2>🎙️ Từ khóa đáp án Listening Part 4 (đề thật)</h2></div><div class="card"><p class="small muted">Nguồn: “aptis listening” và “listening study”. Đề thật chọn 2 trong các chủ đề dưới đây; mỗi chủ đề có 2 câu hỏi.</p><table class="tbl"><thead><tr><th>#</th><th>Chủ đề</th><th>Câu 1</th><th>Câu 2</th></tr></thead><tbody>${LISTENING_BANK.P4.map((t, i) => `<tr><td>${i + 1}</td><td><b>${h(t.topic)}</b><br><span class="small muted">${h(t.vi.replace(/^-\s*/, ""))}</span></td>${t.ans.map(a => `<td>${h(a.en)}<br><span class="small muted">${h(a.vi.replace(/^-\s*/, ""))}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
+/* Liên kết bản ghi gốc (nếu tài liệu có file âm thanh riêng, ví dụ Google Drive) */
+function audLink(url) { const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.className = "btn sm aud-link"; a.textContent = "🎧 Bản ghi gốc (mở tab mới)"; return a; }
 function listeningTest(view, test) {
   if (!test) return go("#/listening");
   const audios = [];
@@ -212,7 +214,7 @@ function listeningTest(view, test) {
     if (p.type === "mcq") P.mount = body => {
       const rvs = p.items.map((it, k) => {
         const box = document.createElement("div"); box.className = "q"; box.innerHTML = `<div class="qt">${k + 1}. ${h(it.q)}</div>`;
-        const au = audioBox(it.script); audios.push(au); box.appendChild(au.el);
+        const au = audioBox(it.script); audios.push(au); box.appendChild(au.el); if (it.audio) box.appendChild(audLink(it.audio));
         const sc = scriptBlock(it.script, it.ev);
         const m = mcqBlock(Q, P, test.id + "m" + k, it.options, it.answer, it.explain, () => { sc.classList.add("show"); au.free(); });
         box.appendChild(m.el); box.appendChild(sc); body.appendChild(box); return m.reveal; });
@@ -227,7 +229,7 @@ function listeningTest(view, test) {
       body.innerHTML = `<div class="callout"><b>Information:</b><ol type="A" style="margin:6px 0 0">${p.options.map(o => `<li>${h(o)}</li>`).join("")}</ol></div>`;
       const rvs = p.speakers.map((sp, k) => {
         const box = document.createElement("div"); box.className = "q"; box.innerHTML = `<div class="row"><b style="flex:1">🗣️ ${h(sp.name)}</b><select style="width:auto"><option value="">— chọn thông tin —</option>${p.options.map((o, j) => `<option value="${j}">${LETTERS[j]}. ${h(o)}</option>`).join("")}</select></div>`;
-        const au = audioBox(sp.script); audios.push(au); box.appendChild(au.el);
+        const au = audioBox(sp.script); audios.push(au); box.appendChild(au.el); if (sp.audio) box.appendChild(audLink(sp.audio));
         const ex = document.createElement("div"); ex.className = "explain"; const sc = scriptBlock(sp.script, [0]);
         box.appendChild(ex); box.appendChild(sc); body.appendChild(box);
         const s = $("select", box);
@@ -242,7 +244,7 @@ function listeningTest(view, test) {
       p.dialogs.forEach((d, di) => {
         const box = document.createElement("div"); box.className = "q";
         box.innerHTML = `<div class="qt">💬 Hội thoại ${di + 1}: ${h(d.topic)}</div>`;
-        const au = audioBox(d.script); audios.push(au); box.appendChild(au.el);
+        const au = audioBox(d.script); audios.push(au); box.appendChild(au.el); if (d.audio) box.appendChild(audLink(d.audio));
         const sc = scriptBlock(d.script, []); const done = new Set();
         d.items.forEach((it, k) => {
           const row = document.createElement("div"); row.style.margin = "10px 0";
@@ -263,7 +265,7 @@ function listeningTest(view, test) {
       const rvs = [];
       p.items.forEach((it, k) => {
         const box = document.createElement("div"); box.className = "q"; box.innerHTML = `<div class="qt">🎙️ ${k + 1}. ${h(it.intro)}</div>`;
-        const au = audioBox(it.script); audios.push(au); box.appendChild(au.el);
+        const au = audioBox(it.script); audios.push(au); box.appendChild(au.el); if (it.audio) box.appendChild(audLink(it.audio));
         const allEv = [...new Set(it.questions.flatMap(q => q.ev))]; const sc = scriptBlock(it.script, allEv);
         it.questions.forEach((q, j) => { const t = document.createElement("div"); t.className = "qt"; t.style.marginTop = "10px"; t.textContent = `${String.fromCharCode(97 + j)}) ${q.q}`; box.appendChild(t);
           const m = mcqBlock(Q, P, test.id + "mono" + k + j, q.options, q.answer, q.explain, () => { sc.classList.add("show"); au.free(); }); box.appendChild(m.el); rvs.push(m.reveal); });

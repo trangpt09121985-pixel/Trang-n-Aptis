@@ -70,6 +70,14 @@ window.STEPS = { levels: [
     use: [["✍️ Đề 42: Food Club (Aptis Flash – C1)", "#/writing/test/W42"]] }
  ]},
  { id: "L4", icon: "🖼️", title: "Bậc 4 – Speaking Part 2–3: tả và so sánh tranh", desc: "Part 2 tả 1 tranh, Part 3 so sánh 2 tranh; mỗi câu 45 giây.", steps: [
+  { id: "s4-0", t: "Khung câu Part 2 & 3: người → phía sau → không khí → cảm xúc", m: 20, sk: "speaking",
+    keys: ["Part 2: Looking at the picture, I can see + người + V-ing + vị trí → In the background… → The atmosphere seems… → The people look…", "Chọn tính từ theo loại tranh: thiên nhiên → peaceful; lễ hội → lively; phố, chợ → busy, crowded.", "Part 3: tả lần lượt tranh 1, tranh 2 theo cùng trình tự, rồi chốt bằng The main difference is that…"],
+    learn: [["📘 Bài học: Khung Part 2 & 3", "#/speaking/lesson/sp-frame-p23"]],
+    check: [
+      { q: "Tranh chụp một khu chợ đông người nên dùng tính từ không khí nào?", o: ["busy / crowded", "peaceful / relaxing", "tired / bored"], why: "Theo bảng APTISPRO: chợ, đường phố, trung tâm thành phố → busy / crowded." },
+      { q: "Câu dùng để tả phía sau bức tranh:", o: ["In the background, there are some tall buildings.", "The people look happy.", "Overall, the picture shows a holiday."], why: "In the background = ở phía sau." },
+      { q: "Câu chốt điểm khác nhau ở cuối Part 3:", o: ["The main difference is that the first picture shows a group.", "Let me describe what I can see in this picture.", "There is a small plant on the table."], why: "Part 3 kết bằng điểm khác nhau giữa hai tranh." }],
+    use: [["🧠 Chặng 48: khung Part 2 & 3", "#/memo/deck/x-frame-p23"]] },
   { id: "s4-1", t: "Tả tranh Part 2 – đọc báo & dùng điện thoại", m: 20, sk: "speaking",
     keys: ["Mở đầu: In this picture, I can see…", "Tả người (bao nhiêu người, đang làm gì, mặc gì) → tả cảnh phía sau → đoán cảm xúc.", "Dùng while để nói hai hành động cùng lúc."],
     learn: [["📘 Miêu tả tranh Part 2 – checklist 8 bước", "#/speaking/lesson/sp-describe"]],
@@ -143,9 +151,15 @@ window.STEPS = { levels: [
     keys: ["Part 3 C1: thêm ý đối lập bằng However / although / rather than.", "Email quản lý C1: I am writing to share my views on… · should + V · would be more effective than + V-ing.", "Chỉ học sau khi đã viết ổn ở mức B1."],
     learn: [["📘 Bài mẫu band C1 – Food Club & Travel Club", "#/writing/lesson/wr-c1-flash"]],
     check: [{ auto: "x-c1-writing", n: 4 }],
-    use: [["🧠 Chặng 47: cụm từ band C1", "#/memo/deck/x-c1-writing"], ["✍️ Đề 30: Travel Club (có bài mẫu C1)", "#/writing/test/W30"]] }
+    use: [["🧠 Chặng 47: cụm từ band C1", "#/memo/deck/x-c1-writing"], ["✍️ Đề 43: Travel Club (Aptis Flash – C1)", "#/writing/test/W43"]] },
+  { id: "s6-5", t: "Email band C1 – Food Club & Travel Club Part 4", m: 30, sk: "writing",
+    keys: ["Email cho bạn 40–50 từ: Chào → Cảm xúc/cảm nhận → Đề xuất → Rủ bạn phản hồi → Kết thư.", "Email cho quản lý 120–150 từ: I was delighted to hear about… / I am writing to share my views on… → đề xuất → lợi ích → Thank you for considering…", "Cấu trúc: provided + mệnh đề · Could we suggest + N? · I would welcome + N · This would appeal to + N."],
+    learn: [["📘 Bài mẫu band C1 – Food Club & Travel Club", "#/writing/lesson/wr-c1-flash"]],
+    check: [{ auto: "x-c1-writing-2", n: 3 },
+      { q: "Chọn câu dùng đúng “provided”:", o: ["I like the idea, provided local residents benefit too.", "I like the idea, provided local residents to benefit too.", "Provided I like the idea of local residents."], why: "provided + mệnh đề đầy đủ (S + V): với điều kiện là." }],
+    use: [["🧠 Chặng 49: cụm từ C1 Part 2 & 4", "#/memo/deck/x-c1-writing-2"], ["✍️ Đề 42: Food Club – Part 4", "#/writing/test/W42"], ["✍️ Đề 43: Travel Club – Part 4", "#/writing/test/W43"]] }
  ]},
- { id: "L7", icon: "🏁", title: "Bậc 7 – Đọc hiểu & làm đề đầy đủ", desc: "Ghép các kỹ năng: Reading Part 4 và thi thử trọn đề.", steps: [
+ { id: "L7", icon: "🏁", title: "Bậc 7 – Đọc hiểu, nghe hiểu & làm đề đầy đủ", desc: "Ghép các kỹ năng: Reading Part 4, Listening đủ 4 phần và thi thử trọn đề.", steps: [
   { id: "s7-1", t: "Reading Part 4 – Charles Dickens (đủ 7 đoạn)", m: 20, sk: "reading",
     keys: ["Đọc câu đầu và câu cuối mỗi đoạn, gạch từ khóa.", "So từ khóa với tiêu đề, loại dần tiêu đề đã dùng.", "Đoạn E, G trong tài liệu gốc lẫn chi tiết bài Shakespeare – chỉ dùng để luyện chọn tiêu đề."],
     learn: [],
@@ -154,6 +168,14 @@ window.STEPS = { levels: [
       { q: "Từ khóa “unauthorised copies… without his permission” dẫn tới tiêu đề:", o: ["Trying to protect his property", "Dickens's early success", "Keep the reader guessing"], why: "Bị in lậu → bảo vệ quyền tác giả (tài sản)." },
       { q: "Cách làm Reading Part 4 hiệu quả:", o: ["Đọc câu đầu, câu cuối mỗi đoạn, gạch từ khóa rồi so với tiêu đề", "Đọc thật chậm từng từ của cả bài", "Chọn tiêu đề trùng nhiều từ nhất mà không đọc đoạn văn"], why: "Tiêu đề thường diễn đạt lại ý chính, không lặp đúng từ trong đoạn." }],
     use: [["📖 Đề thật Reading Part 4 – đoạn văn đầy đủ (Bài 3: Dickens)", "#/reading/test/RB5"]] },
+  { id: "s7-1b", t: "Listening đề luyện mới 01 (Aptis Flash) – đủ 4 phần", m: 40, sk: "listening",
+    keys: ["Part 1: bẫy giờ và số – nghe hết câu, loại giờ cũ, giờ gặp nhau, giá đã bán hết.", "Part 2–3: chú ý từ đồng nghĩa (discount = reduced price) và câu đồng ý “So would I”, “Exactly”.", "Part 4: tìm câu nêu ý chính (fundamentally about…, rather than…)."],
+    learn: [],
+    check: [
+      { q: "“I said six… but I've moved the start to seven… main course around eight.” Bữa tiệc bắt đầu lúc:", o: ["7 p.m.", "6 p.m.", "8 p.m."], why: "Sáu giờ là kế hoạch cũ, tám giờ là món chính." },
+      { q: "“So would I” trong hội thoại thể hiện:", o: ["người nói đồng ý với ý vừa nêu", "người nói phản đối", "người nói đặt câu hỏi"], why: "So would I = tôi cũng vậy → dấu hiệu chọn Both hoặc ý chung của hai người." },
+      { q: "“They pay a reduced price” tương ứng với từ nào trong bài nghe?", o: ["discount", "competition", "professional"], why: "discount, cost less, reduction = giảm giá." }],
+    use: [["🎧 Listening Test 3 – Đề luyện mới 01", "#/listening/test/L03"]] },
   { id: "s7-2", t: "Thi thử Speaking Test 48 đủ 4 phần", m: 15, sk: "speaking",
     keys: ["Làm liền 4 phần như phòng thi, không xem bài mẫu trước.", "Ghi âm bằng điện thoại; AI chuyển thành chữ và chấm từng câu.", "Xem báo cáo, đọc bài mẫu, rồi nói lại những câu dưới B1."],
     learn: [], check: [],

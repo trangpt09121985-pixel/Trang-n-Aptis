@@ -971,5 +971,12 @@ window.LIBRARY=[
 "title": "Tính từ thông dụng, khung Speaking Part 1 & 4, 84 cấu trúc (mục 37–48, 75–84) – đợt 13",
 "file": "docs/v13-tai-lieu-dot13.html",
 "batch": 13
+},
+{
+"id": "v14-tai-lieu-dot14",
+"icon": "🎧",
+"title": "Khung Speaking Part 2 & 3, Listening Aptis Flash đề luyện mới 01 – đợt 14",
+"file": "docs/v14-tai-lieu-dot14.html",
+"batch": 14
 }
 ];
