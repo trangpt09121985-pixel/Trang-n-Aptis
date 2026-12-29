@@ -957,5 +957,12 @@ window.LIBRARY=[
 "title": "Bảng từ vựng: 100 cách diễn đạt, cụm động từ, 20 idioms, 30 liên từ",
 "file": "docs/v10-anh-tu-vung.html",
 "batch": 10
+},
+{
+"id": "v12-cau-truc-tu-vung",
+"icon": "🏗️",
+"title": "Bảng cấu trúc câu, từ đồng nghĩa, modal verbs (đợt 12)",
+"file": "docs/v12-cau-truc-tu-vung.html",
+"batch": 12
 }
 ];

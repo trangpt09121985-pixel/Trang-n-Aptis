@@ -54,6 +54,7 @@ function spRunner(view, test, itemsOverride) {
   crumbs([["Tổng quan", "#/"], ["Speaking", "#/speaking"], [test.title, ""]]);
   const state = { i: 0, answers: items.map(() => ({ text: "", res: null, audio: null, seconds: null })), auto: false };
   let timer = null;
+  let phoneApi = {};
   onLeave(() => { timer && timer.stop(); if (Rec.active) Rec.stop(); });
 
   view.innerHTML = `<div class="exam-bar t-speaking"><b>🎤 ${h(test.title)}</b><div class="qnav" id="qnav"></div><span class="spacer"></span>
@@ -89,15 +90,20 @@ function spRunner(view, test, itemsOverride) {
         <span class="spacer"></span><button class="btn sm ghost" id="prevBtn">← Câu trước</button><button class="btn sm" id="nextBtn">Câu tiếp →</button></div>
     </div></div>
     <h4 style="margin-top:16px">📝 Lời nói được chuyển thành chữ <span class="muted small">(có thể sửa lại cho đúng điều bạn đã nói, hoặc gõ câu trả lời nếu không dùng micro)</span></h4>
-    <textarea id="ans" placeholder="${Rec.supported ? "Bấm Bắt đầu nói – lời nói sẽ hiện ở đây…" : "Trình duyệt này không hỗ trợ nhận dạng giọng nói – hãy gõ câu trả lời (khuyên dùng Chrome hoặc Edge để nói)."}">${h(ans.text)}</textarea>
+    <textarea id="ans" placeholder="${Rec.supported ? "Bấm Bắt đầu nói – lời nói sẽ hiện ở đây…" : "Trình duyệt này không tự chuyển lời nói thành chữ. Bấm 🎙️ Bắt đầu nói để ghi âm – AI sẽ chuyển thành chữ sau khi dừng; hoặc gõ / đọc chính tả bằng bàn phím điện thoại."}">${h(ans.text)}</textarea>
     <div class="wc" id="wcount"></div>
     <div id="audioBox"></div>
+    ${phoneRecHTML()}
     <div class="row" style="margin-top:8px"><button class="btn primary" id="scoreBtn">🤖 Chấm điểm AI</button>${Store.settings.apiKey ? `<button class="btn" id="claudeBtn">✨ Chấm bằng Claude</button>` : ""}<button class="btn ghost" id="modelBtn">📌 Xem bài mẫu</button></div></div>`;
     const ta = $("#ans");
     const upd = () => { ans.text = ta.value; $("#wcount").textContent = wc(ta.value) + " từ"; };
     ta.oninput = upd; upd();
     if (ans.audio) $("#audioBox").innerHTML = `<audio controls src="${ans.audio}" style="width:100%;margin-top:8px"></audio>`;
     if (ans.res) showReport();
+    phoneApi = {};
+    phoneRecBind({ api: phoneApi, getAudio: () => ans.audio,
+      onAudio: url => { ans.audio = url; $("#audioBox").innerHTML = `<audio controls src="${url}" style="width:100%;margin-top:8px"></audio>`; },
+      onText: (t, sec) => { const ta2 = $("#ans"); if (!ta2) return; ta2.value = t; ans.text = t; ans.seconds = sec; $("#wcount").textContent = wc(t) + " từ"; doScore(); } });
     $("#hearQ").onclick = () => { TTS.stop(); TTS.speak(it.part === 4 ? it.qs.join(" ") : it.q, { gender: "W" }); };
     $("#prevBtn").onclick = () => { if (state.i > 0) { stopAll(); state.i--; show(); } };
     $("#nextBtn").onclick = () => { stopAll(); if (state.i < items.length - 1) { state.i++; show(); } else summary(); };
@@ -119,7 +125,7 @@ function spRunner(view, test, itemsOverride) {
     const ph = $("#phase"), lbl = $("#phaseLbl"), bar = $("#pbar"), clock = $("#clock");
     const speak = () => {
       ph.classList.remove("prep"); lbl.innerHTML = `<span class="rec-dot"></span> Đang ghi âm – hãy nói bằng tiếng Anh…`;
-      Rec.onAudio = (url) => { ans.audio = url; $("#audioBox") && ($("#audioBox").innerHTML = `<audio controls src="${url}" style="width:100%;margin-top:8px"></audio>`); };
+      Rec.onAudio = (url) => { ans.audio = url; $("#audioBox") && ($("#audioBox").innerHTML = `<audio controls src="${url}" style="width:100%;margin-top:8px"></audio>`); if (ans._autoStt) { ans._autoStt = false; fetch(url).then(r => r.blob()).then(b => phoneApi.run && phoneApi.run(b, "bản ghi vừa nói")); } };
       Rec.start((fin, interim) => { const ta = $("#ans"); if (!ta) return; ta.value = (fin + interim).trim(); ans.text = ta.value; $("#wcount").textContent = wc(ta.value) + " từ"; });
       timer = countdown(it.sec, l => { clock.textContent = fmtTime(l); bar.style.width = (100 - l / it.sec * 100) + "%"; clock.style.color = l < 6 ? "var(--bad)" : ""; }, () => finishRec(it, ans));
     };
@@ -132,8 +138,11 @@ function spRunner(view, test, itemsOverride) {
   }
   function finishRec(it, ans) {
     timer && timer.stop();
+    const noSR = !Rec.supported && !wc(($("#ans") || {}).value || "");
+    if (noSR) ans._autoStt = true;
     const t = Rec.stop(); ans.seconds = Rec.seconds;
     const ta = $("#ans"); if (ta && t && wc(t) > wc(ta.value)) ta.value = t; if (ta) ans.text = ta.value;
+    if (noSR) { $("#startBtn").disabled = false; $("#stopBtn").disabled = true; $("#startBtn").textContent = "🔁 Nói lại"; $("#phaseLbl").textContent = "Đã dừng. AI đang chuyển bản ghi thành chữ rồi sẽ tự chấm điểm (xem khung 📱 bên dưới)."; return; }
     $("#startBtn").disabled = false; $("#stopBtn").disabled = true; $("#startBtn").textContent = "🔁 Nói lại";
     $("#phaseLbl").textContent = "Đã dừng. Kiểm tra phần chữ bên dưới rồi bấm Chấm điểm AI.";
     setTimeout(() => { doScore(); if (state.auto) setTimeout(() => { if (state.i < items.length - 1) { state.i++; show(); } else summary(); }, 2500); }, 700);
@@ -179,17 +188,22 @@ function spFree(view) {
   <div><label class="small muted">Phần thi / loại câu</label><select id="fp"><option value="1|0">Part 1 – câu hỏi cá nhân (30″)</option><option value="2|0">Part 2 – tả 1 bức tranh (45″)</option><option value="2|1">Part 2/3 – câu hỏi ý kiến (45″)</option><option value="3|0">Part 3 – so sánh 2 tranh (45″)</option><option value="4|0">Part 4 – kể chuyện + ý kiến (2′)</option></select></div></div>
   <div class="phase" style="margin-top:12px"><div class="clock" id="clock">00:30</div><div style="flex:1"><div class="small" id="lbl">Sẵn sàng</div><div class="bar"><i id="pbar"></i></div></div></div>
   <div class="row"><button class="btn rec" id="go">🎙️ Bắt đầu nói</button><button class="btn" id="st" disabled>⏹ Dừng</button></div>
-  <textarea id="ans" style="margin-top:10px" placeholder="Lời nói của bạn sẽ hiện ở đây, hoặc gõ câu trả lời…"></textarea><div class="wc" id="w"></div>
+  <textarea id="ans" style="margin-top:10px" placeholder="Lời nói của bạn sẽ hiện ở đây, hoặc gõ câu trả lời…"></textarea><div class="wc" id="w"></div><div id="audioBox"></div>${phoneRecHTML()}
   <div class="row" style="margin-top:8px"><button class="btn primary" id="sc">🤖 Chấm điểm AI</button>${Store.settings.apiKey ? `<button class="btn" id="cl">✨ Chấm bằng Claude</button>` : ""}</div></div><div id="report" style="margin-top:16px"></div>`;
   let timer; onLeave(() => { timer && timer.stop(); Rec.active && Rec.stop(); });
   const sec = () => ({ 1: 30, 2: 45, 3: 45, 4: 120 })[+$("#fp").value.split("|")[0]];
   $("#fp").onchange = () => $("#clock").textContent = fmtTime(sec());
   $("#ans").oninput = () => $("#w").textContent = wc($("#ans").value) + " từ";
+  let freeSec = null; const freeApi = {};
+  Rec.onAudio = url => { $("#audioBox") && ($("#audioBox").innerHTML = `<audio controls src="${url}" style="width:100%;margin-top:8px"></audio>`); freeAudio = url; if (freeAuto) { freeAuto = false; fetch(url).then(r => r.blob()).then(b => freeApi.run && freeApi.run(b, "bản ghi vừa nói")); } };
+  let freeAudio = null, freeAuto = false;
+  phoneRecBind({ api: freeApi, getAudio: () => freeAudio, onAudio: url => { freeAudio = url; $("#audioBox").innerHTML = `<audio controls src="${url}" style="width:100%;margin-top:8px"></audio>`; },
+    onText: (t, s2) => { $("#ans").value = t; freeSec = s2; $("#w").textContent = wc(t) + " từ"; $("#sc").click(); } });
   $("#go").onclick = () => { const S = sec(); $("#go").disabled = true; $("#st").disabled = false; $("#lbl").innerHTML = '<span class="rec-dot"></span> Đang ghi âm…';
     Rec.start((f, i) => { $("#ans").value = (f + i).trim(); $("#w").textContent = wc($("#ans").value) + " từ"; });
     timer = countdown(S, l => { $("#clock").textContent = fmtTime(l); $("#pbar").style.width = (100 - l / S * 100) + "%"; }, () => $("#st").click()); };
-  $("#st").onclick = () => { timer && timer.stop(); const t = Rec.stop(); if (t && wc(t) > wc($("#ans").value)) $("#ans").value = t; $("#go").disabled = false; $("#st").disabled = true; $("#lbl").textContent = "Đã dừng"; $("#sc").click(); };
-  const run = () => { const [p, qi] = $("#fp").value.split("|").map(Number); return { part: p, qi, question: $("#fq").value, text: $("#ans").value, seconds: Rec.seconds }; };
+  $("#st").onclick = () => { timer && timer.stop(); if (!Rec.supported && !wc($("#ans").value)) freeAuto = true; const t = Rec.stop(); freeSec = null; if (t && wc(t) > wc($("#ans").value)) $("#ans").value = t; $("#go").disabled = false; $("#st").disabled = true; $("#lbl").textContent = freeAuto ? "Đã dừng – AI đang chuyển bản ghi thành chữ (xem khung 📱)…" : "Đã dừng"; if (!freeAuto) $("#sc").click(); };
+  const run = () => { const [p, qi] = $("#fp").value.split("|").map(Number); return { part: p, qi, question: $("#fq").value, text: $("#ans").value, seconds: freeSec || Rec.seconds }; };
   $("#sc").onclick = () => { const a = run(); const r = Scorer.speaking(a); $("#report").innerHTML = Scorer.reportHTML(r, { text: a.text }); Scorer.bindReport($("#report")); };
   if ($("#cl")) $("#cl").onclick = async () => { const a = run(); $("#cl").disabled = true; try { const r = await Scorer.claude("speaking", { part: a.part, question: a.question, candidate_transcript: a.text, max_score: a.part === 4 ? 6 : 5 }); r.source = "Chấm bởi Claude"; r.words = wc(a.text); $("#report").innerHTML = Scorer.reportHTML(r, { text: a.text }); Scorer.bindReport($("#report")); } catch (e) { toast(e.message, 5000); } $("#cl").disabled = false; };
 }
