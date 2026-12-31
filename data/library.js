@@ -978,12 +978,5 @@ window.LIBRARY=[
 "title": "Khung Speaking Part 2 & 3, Listening Aptis Flash đề luyện mới 01 – đợt 14",
 "file": "docs/v14-tai-lieu-dot14.html",
 "batch": 14
-},
-{
-"id": "v15-tai-lieu-dot15",
-"icon": "🐟",
-"title": "50 idioms nâng band (mục 11–40), review đề VSTEP 27/12/2026 – đợt 15",
-"file": "docs/v15-tai-lieu-dot15.html",
-"batch": 15
 }
 ];

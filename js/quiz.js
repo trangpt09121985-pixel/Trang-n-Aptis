@@ -161,7 +161,7 @@ function readingTest(view, test) {
 route("listening", (view, args) => {
   if (args[0] === "test") return listeningTest(view, LISTENING_TESTS.concat(listeningBankTests()).find(t => t.id === args[1]));
   skillHome(view, "listening", LISTENING_TESTS, {
-    title: "Listening – Nghe hiểu", desc: "3 đề hoàn chỉnh (40 phút), gồm đề luyện mới 01 của Aptis Flash có liên kết bản ghi gốc, và 1 bài luyện nhanh Part 2. Âm thanh được đọc bằng giọng máy của trình duyệt, giọng nam/nữ riêng, giới hạn 2 lượt nghe như thi thật. Sau khi trả lời, lời thoại hiện ra với câu chứa đáp án được tô vàng.",
+    title: "Listening – Nghe hiểu", desc: "3 đề hoàn chỉnh (40 phút), gồm đề luyện mới 01 của Aptis Flash có liên kết bản ghi gốc. Âm thanh được đọc bằng giọng máy của trình duyệt, giọng nam/nữ riêng, giới hạn 2 lượt nghe như thi thật. Sau khi trả lời, lời thoại hiện ra với câu chứa đáp án được tô vàng.",
     count: t => t.parts.reduce((a, p) => a + (p.items ? (p.type === "monologue" ? p.items.length * 2 : p.items.length) : p.speakers ? p.speakers.length : p.dialogs.reduce((x, d) => x + d.items.length, 0)), 0),
     structure: `<table class="tbl"><thead><tr><th>Phần</th><th>Dạng bài</th><th>Số câu</th></tr></thead><tbody>
     <tr><td>Part 1</td><td>Information recognition – nghe tin nhắn/hội thoại ngắn, chọn thông tin (số, giờ, địa điểm…)</td><td>13</td></tr>
